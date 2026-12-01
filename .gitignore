@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.backup
+.env.production
+.env.local
+.env.prod
+arguments.mk
+
+# Dependencies / build output
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/fonts-manifest.dev.json
+/public/storage
+/release
+
+# Laravel
+/storage/*.key
+/storage/pail
+/.phpunit.cache
+.phpunit.result.cache
+.php-cs-fixer.cache
+_ide_helper.php
+.phpactor.json
+/auth.json
+
+# Docker
+.docker-sync
+
+# IDE / OS
+/.idea
+/.vscode
+/.zed
+/.cursor/
+/.codex
+.DS_Store
+Thumbs.db
+*.log

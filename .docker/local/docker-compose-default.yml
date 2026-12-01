@@ -1,0 +1,10 @@
+services:
+  pixelforge-app:
+    volumes:
+      - ../../:/var/www:cached
+  pixelforge-web:
+    volumes:
+      - ../../:/var/www:cached
+  pixelforge-node:
+    volumes:
+      - ../../:/var/www:cached

@@ -1,0 +1,16 @@
+services:
+  pixelforge-app:
+    volumes:
+      - pixelforge-native-sync:/var/www:nocopy
+
+  pixelforge-web:
+    volumes:
+      - pixelforge-native-sync:/var/www:nocopy
+
+  pixelforge-node:
+    volumes:
+      - pixelforge-native-sync:/var/www:nocopy
+
+volumes:
+  pixelforge-native-sync:
+    external: true  # use root folder form application look in root folder docker-sync.yml

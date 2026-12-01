@@ -1,0 +1,42 @@
+services:
+    pixelforge-app:
+        build:
+            context: ./php
+            args:
+                DEBUG_HOST: ${DEBUG_HOST}
+                DEBUG_PORT: ${DEBUG_PORT}
+                DEBUG_IDE_KEY: ${DEBUG_IDE_KEY}
+        container_name: pixelforge-app
+        restart: unless-stopped
+        # Laravel reads ../../.env.local itself (see bootstrap/app.php)
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+
+    pixelforge-web:
+        build:
+            context: ./nginx
+        container_name: pixelforge-web
+        restart: unless-stopped
+        depends_on:
+            - pixelforge-app
+        ports:
+            - ${NGINX_PORT}:80
+
+    # Vite dev server (HMR) for the Inertia/Vue frontend
+    pixelforge-node:
+        image: node:26-bookworm
+        container_name: pixelforge-node
+        restart: unless-stopped
+        working_dir: /var/www
+        env_file:
+            - ../../.env.local
+        # node_modules lives in a named volume so the container (Linux) and the host (macOS)
+        # each keep their own platform-specific native binaries (rolldown, tailwind oxide).
+        volumes:
+            - pixelforge-node-modules:/var/www/node_modules
+        command: sh -c "[ -f node_modules/.package-lock.json ] || npm install; npm run dev"
+        ports:
+            - ${VITE_PORT}:${VITE_PORT}
+
+volumes:
+    pixelforge-node-modules:

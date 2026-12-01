@@ -1,0 +1,4 @@
+# docker-sync strategy, now we have 2 possible options:
+# native - default sync strategy for volumes for docker-sync. For MacOS is better to use native, because it improve speed of executing inside container at least in 2 times
+# default - default sync strategy for docker (without docker-sync). For Linux is better to use default, because it works fine
+volumeSync ?= default
